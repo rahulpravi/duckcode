@@ -1,0 +1,25 @@
+fn fill_squares(b: &mut Buffer) {
+    let mut i: i64 = 0
+    while i < buf_len(b) {
+        b[i] = i * i
+        i = i + 1
+    }
+}
+
+fn sum_buffer(b: &Buffer) -> i64 {
+    let mut total: i64 = 0
+    let mut i: i64 = 0
+    while i < buf_len(b) {
+        total = total + b[i]
+        i = i + 1
+    }
+    return total
+}
+
+fn main() {
+    let mut buf: Buffer = alloc_buf(5)
+    fill_squares(&mut buf)
+    let total: i64 = sum_buffer(&buf)
+    print(total)
+    print(buf[4])
+}

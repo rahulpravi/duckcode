@@ -1,0 +1,41 @@
+fn main() {
+    // Training data for y = 2*x1 + 3*x2
+    let mut x: Tensor = tensor(2, 2)
+    x[0, 0] = 1.0
+    x[0, 1] = 1.0
+    x[1, 0] = 2.0
+    x[1, 1] = 0.0
+
+    let mut y: Tensor = tensor(2, 1)
+    y[0, 0] = 5.0
+    y[1, 0] = 4.0
+
+    let mut w: Tensor = tensor(2, 1)
+    let xt: Tensor = transpose(&x)
+    let lr: f64 = 0.05
+
+    let mut epoch: i64 = 0
+    while epoch <= 40 {
+        let pred: Tensor = matmul(&x, &w)
+        let loss: f64 = mse_loss(&pred, &y)
+
+        if epoch == 0 {
+            print("Epoch 0 MSE Loss:")
+            print(loss)
+        }
+        if epoch == 40 {
+            print("Epoch 40 MSE Loss:")
+            print(loss)
+        }
+
+        let err: Tensor = sub(&pred, &y)
+        let grad: Tensor = matmul(&xt, &err)
+        let step: Tensor = scale(&grad, lr)
+        w = sub(&w, &step)
+
+        epoch = epoch + 1
+    }
+
+    print("Learned weights (target ~ [2.0, 3.0]):")
+    print(w)
+}

@@ -1,0 +1,46 @@
+struct DenseLayer {
+    w: Tensor,
+    b: Tensor
+}
+
+fn forward_relu(layer: &DenseLayer, x: &Tensor) -> Tensor {
+    let z: Tensor = matmul(x, &layer.w)
+    let a: Tensor = add_bias(&z, &layer.b)
+    return relu(&a)
+}
+
+fn main() {
+    let mut x: Tensor = tensor(1, 2)
+    x[0, 0] = 1.0
+    x[0, 1] = 2.0
+
+    let mut w1: Tensor = tensor(2, 2)
+    w1[0, 0] = 1.0
+    w1[0, 1] = -1.0
+    w1[1, 0] = 0.5
+    w1[1, 1] = 0.5
+
+    let mut b1: Tensor = tensor(1, 2)
+    b1[0, 0] = -1.0
+    b1[0, 1] = -0.5
+
+    let layer1: DenseLayer = DenseLayer { w: w1, b: b1 }
+
+    let mut w2: Tensor = tensor(2, 2)
+    w2[0, 0] = 0.5
+    w2[0, 1] = -1.0
+    w2[1, 0] = 1.0
+    w2[1, 1] = 1.0
+
+    let b2: Tensor = tensor(1, 2)
+    let layer2: DenseLayer = DenseLayer { w: w2, b: b2 }
+
+    let h: Tensor = forward_relu(&layer1, &x)
+    let out: Tensor = forward_relu(&layer2, &h)
+    print(out)
+
+    let mut target: Tensor = tensor(1, 2)
+    target[0, 0] = 2.0
+    target[0, 1] = 3.0
+    print(dot(&out, &target))
+}

@@ -1,0 +1,43 @@
+fn forward(x: &Tensor, w1: &Tensor, b1: &Tensor, w2: &Tensor, b2: &Tensor) -> Tensor {
+    let z1: Tensor = matmul(x, w1)
+    let a1: Tensor = add_bias(&z1, b1)
+    let h: Tensor = relu(&a1)
+
+    let z2: Tensor = matmul(&h, w2)
+    let a2: Tensor = add_bias(&z2, b2)
+    return relu(&a2)
+}
+
+fn main() {
+    let mut x: Tensor = tensor(1, 2)
+    x[0, 0] = 1.0
+    x[0, 1] = 2.0
+
+    let mut w1: Tensor = tensor(2, 2)
+    w1[0, 0] = 1.0
+    w1[0, 1] = -1.0
+    w1[1, 0] = 0.5
+    w1[1, 1] = 0.5
+
+    let mut b1: Tensor = tensor(1, 2)
+    b1[0, 0] = -1.0
+    b1[0, 1] = -0.5
+
+    let mut w2: Tensor = tensor(2, 2)
+    w2[0, 0] = 0.5
+    w2[0, 1] = -1.0
+    w2[1, 0] = 1.0
+    w2[1, 1] = 1.0
+
+    let b2: Tensor = tensor(1, 2)
+
+    let out: Tensor = forward(&x, &w1, &b1, &w2, &b2)
+    print(out)
+
+    let mut target: Tensor = tensor(1, 2)
+    target[0, 0] = 2.0
+    target[0, 1] = 3.0
+
+    let score: f64 = dot(&out, &target)
+    print(score)
+}
